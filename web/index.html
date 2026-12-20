@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel room booking</title>
+  <meta name="description" content="Hotel room booking with dynamic pricing, gap-night deals and a waitlist. The booking logic is written in Java and compiled to JavaScript.">
+  <meta name="theme-color" content="#f3f6f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e6b66'/%3E%3Cpath d='M7 22V12m0 6h18v4M25 18v-3a3 3 0 0 0-3-3h-9v6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hotelbooking.theme'); } catch (e) {}
+      if (!t) { t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="sr-only" href="#view">Skip to content</a>
+  <div id="app">
+    <div class="auth-wrap"><div class="card auth-card"><div class="skeleton" style="height:28px;width:60%"></div><div class="skeleton" style="height:44px;margin-top:16px"></div><div class="skeleton" style="height:44px;margin-top:12px"></div></div></div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript><p style="padding:2rem">This app needs JavaScript. Its booking logic is written in Java and compiled to JavaScript.</p></noscript>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views-guest.js"></script>
+  <script src="js/views-staff.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

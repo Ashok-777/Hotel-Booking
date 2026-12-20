@@ -1,0 +1,41 @@
+name: Build Java to JavaScript
+
+# Runs the JUnit tests, compiles the Java into web/js/hotel.js with TeaVM,
+# and commits the result so Vercel can serve the folder as static files.
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Test and compile Java to JavaScript
+        run: mvn -B -ntp verify
+
+      - name: Check the output exists
+        run: test -s web/js/hotel.js && ls -l web/js/hotel.js
+
+      - name: Commit compiled JavaScript
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f web/js/hotel.js
+          if git diff --cached --quiet; then
+            echo "hotel.js is already up to date"
+          else
+            git commit -m "Build: compile Java to JavaScript [skip ci]"
+            git push
+          fi
