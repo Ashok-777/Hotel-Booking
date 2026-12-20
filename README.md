@@ -1,6 +1,6 @@
 # 🏨 Hotel Room Booking System
 
-Hotel Room Booking is a browser-based hotel reservation and management platform built using **Java, HTML, CSS, and JavaScript**. Powered by [TeaVM](https://teavm.org), the Java core is compiled into JavaScript and runs directly in the browser without requiring a backend server or API.
+Hotel Room Booking is a browser-based hotel reservation and management platform built using **Java, HTML, CSS, and JavaScript**. Powered by TeaVM, the Java core is compiled into JavaScript and runs directly in the browser without requiring a backend server or API.
 
 ---
 
