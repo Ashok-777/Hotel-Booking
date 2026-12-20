@@ -1,56 +1,138 @@
-# Hotel room booking
+# 🏨 Hotel Room Booking System
 
-A hotel booking system with a **Java** core and a plain **HTML, CSS and JavaScript** front end. There is no server and no API: the Java code is compiled to JavaScript with [TeaVM](https://teavm.org) and runs in the browser. Data is saved in the visitor's own browser (localStorage). The app starts empty, with no mock data.
+Hotel Room Booking is a browser-based hotel reservation and management platform built using **Java, HTML, CSS, and JavaScript**. Powered by [TeaVM](https://teavm.org), the Java core is compiled into JavaScript and runs directly in the browser without requiring a backend server or API.
 
-## What it does
+---
 
-**Guests:** search rooms by dates, guests and type, see a live price with every discount and surcharge itemised, book, change dates, cancel (tiered refund), join a waitlist, and see last-minute gap deals.
+## 🚀 Key Features
 
-**Staff (receptionist and admin):** dashboard with charts, a room timeline calendar, check-in and check-out with invoices and extra charges, desk bookings for walk-in guests, room and room-type management, maintenance blocking, guest records, waitlist, CSV export. The admin also edits pricing rules and refund policy and adds receptionists.
+- 🔍 Search rooms by dates, guests, and room type.
+- 📅 Room booking, date modification, and cancellation.
+- 💰 Dynamic pricing with discounts, surcharges, and taxes.
+- 🎯 Gap-night deals for short vacant periods.
+- ⏳ Automatic waitlist management and booking.
+- 🛎️ Staff dashboard with booking analytics.
+- 🛏️ Room and room-type management.
+- 🧾 Guest check-in, check-out, and invoice generation.
+- 💳 Additional charges and billing.
+- 👥 Guest and receptionist management.
+- 📁 CSV export.
+- ⚙️ Configurable pricing rules and refund policies.
 
-**Special features (all in Java):**
+---
 
-| Feature | How it works |
-|---|---|
-| Dynamic pricing | Base rate, weekend uplift, high-demand uplift when nights are nearly full, early-booking discount, then tax. Each price shows its breakdown. |
-| Gap-night deals | A stay that exactly fills a short free window between two bookings of the same room gets a discount. Room assignment prefers rooms where it fits a gap, which avoids orphan nights. |
-| Waitlist | Guests queue for sold-out dates. When a booking is cancelled, shortened, moved or a room is added or reopened, the oldest eligible request is booked automatically and the guest is notified. |
-| Safe booking | Every change runs in a repository transaction: it validates, writes, and rolls the whole state back if anything fails. Overlap uses half-open date ranges, so check-out day equals the next check-in day. |
+## 🧠 Why This Project?
 
-**Interface:** light and dark mode (follows the system, remembers the choice), SVG charts, hover and press effects, sounds from the Web Audio API with a mute button, toast and browser notifications, responsive layout, keyboard focus styles and reduced-motion support.
+The project combines hotel reservation and administrative operations into a single platform. It focuses on simplifying room availability management, automating booking workflows, implementing dynamic pricing, and improving the overall guest experience.
 
-## Project layout
+---
 
+## 💡 Use Cases
+
+- Hotel Room Reservations
+- Guest and Booking Management
+- Hotel Reception Operations
+- Room Availability Monitoring
+- Dynamic Room Pricing
+- Check-in and Check-out Management
+- Billing and Invoice Generation
+- Waitlist and Gap-Night Management
+
+---
+
+## ⚙️ Technologies Used
+
+### Core
+- Java 17+
+- TeaVM
+- Maven
+- JUnit 5
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- SVG
+- Web Audio API
+
+### Storage & Deployment
+- Browser localStorage
+- GitHub Actions
+- Vercel
+
+---
+
+## ⚡ Future Enhancements
+
+- ☁️ Centralized database integration
+- 🔐 Production-grade authentication
+- 📱 Dedicated mobile application
+- 💳 Online payment gateway integration
+- 📧 Email and SMS booking notifications
+- 📊 Advanced booking analytics
+
+---
+
+## 💻 Installation & Usage
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Ashok-777/Hotel-Booking.git
+cd Hotel-Booking
 ```
-java/src/main/java/com/hotel/   model, repo, service, util, Api (JSON entry point), Main (TeaVM entry)
-java/src/test/java/com/hotel/   JUnit 5 tests
-web/                            index.html, css/, js/ (core, charts, views, app) and js/hotel.js (generated)
-pom.xml                         Maven + TeaVM build
-vercel.json                     serves web/ as a static site
-.github/workflows/build.yml     tests, compiles Java to JS, commits web/js/hotel.js
+
+### 2. Build the Project
+
+```bash
+mvn package
 ```
 
-## Deploy: GitHub, then Vercel
+### 3. Run Locally
 
-`web/js/hotel.js` is generated from the Java and is not in this folder yet. GitHub builds it for you, so you do not need Java installed.
-
-1. Create a GitHub repository and push this whole folder to the `main` branch.
-2. Open the **Actions** tab. The *Build Java to JavaScript* workflow runs the tests, compiles the Java, and commits `web/js/hotel.js` back to the repository. This takes a few minutes. If the repository's Actions permissions are read-only, enable *Read and write permissions* under Settings, Actions, General.
-3. On [vercel.com](https://vercel.com), choose **Add New, Project**, import the repository and deploy. `vercel.json` already sets the output folder to `web`, with no build command.
-4. Vercel redeploys on every push, including the one the workflow makes.
-
-## Run locally
-
-```
-mvn package            # runs the tests and writes web/js/hotel.js
-cd web && python3 -m http.server 8080
+```bash
+cd web
+python3 -m http.server 8080
 ```
 
-Open http://localhost:8080. Use Java 17 or newer.
+Open `http://localhost:8080` in your browser.
 
-## Notes
+---
 
-- Each visitor has their own data in their own browser. Nothing is shared between visitors or devices.
-- Sign-in is a demo: passwords are salted and hashed, but the data lives in the visitor's browser, so this is not real security.
-- Staff and guest accounts: the first screen creates the admin. The admin adds receptionists in Settings. Guests register themselves.
-- "Delete all data" in Settings clears everything and returns to first-time setup.
+## Project Highlights
+
+- 🏨 Complete Hotel Booking & Management Platform
+- ☕ Java Core Compiled with TeaVM
+- 💰 Dynamic Pricing Engine
+- 🎯 Smart Gap-Night Deals
+- ⏳ Automated Waitlist Processing
+- 🛎️ Guest & Staff Management
+- 🧾 Billing and Invoice Generation
+- 📱 Responsive User Interface
+- ⚡ Browser-Based Execution
+
+---
+
+## Deployment
+
+The project is deployed using **Vercel**, with GitHub Actions automating testing and Java-to-JavaScript compilation.
+
+🔗 **Live Demo:** [Hotel Room Booking](https://hotel-booking-chi-flame.vercel.app/)
+
+---
+
+## Repository
+
+🔗 **GitHub Repository:** [Ashok-777/Hotel-Booking](https://github.com/Ashok-777/Hotel-Booking)
+
+---
+
+## License
+
+This project is lisenced under MIT lisence. Refer LISENCE for more details.
+
+---
+
+<p align="center">
+  © <a href="https://github.com/Ashok-777">Ashok-777</a> | Built with ❤️ for smarter hotel management
+</p>
